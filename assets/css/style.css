@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+body {
+    background-image: url(/assets/img/fundo-celestial-com-nuvens-coloridas-e-formas-etereas-e-textura-o-ceu-tempestuoso-com-h_777271-19205.avif);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+/* modo dark */
+body.dark {
+    background-image: url(/assets/img/dark\ 2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
+
+body.dark .nuvem, 
+body.dark .cloud {
+    display: none !important;
+}
+
+
+/* header onde ficara nuvem mais botao dark mode */
+.header {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 200px;
+}
+
+/* button trocar tema */
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    width: 100%;
+
+
+    display: flex;
+    justify-content: flex-end;
+    /* 👉 joga pra direita */
+    padding: 10px;
+}
+
+.tema {
+    font-size: 40px;
+    background: none;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+    /* animação suave */
+
+}
+
+.tema:hover {
+    transform: scale(1.5);
+}
+
+/* céu mais as nuvens */
+.ceu {
+    /* margin-top: 4rem; */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nuvem {
+    margin-top: 7rem;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    width: 150px;
+    height: 50px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+
+    animation: moverNuvem 60s linear infinite;
+}
+
+.nuvem::before,
+.nuvem::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.nuvem::before {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 10px;
+}
+
+.nuvem::after {
+    width: 100px;
+    height: 100px;
+    top: -50px;
+    right: 10px;
+}
+
+/* style do relogio */
+.relogio {
+    margin: 0 auto;
+    margin-top: 10rem;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    height: 100px;
+    width: 450px;
+    border-radius: 10px;
+
+    
+    /* Sombra dramática para pop-out */
+    box-shadow:
+        10px 10px 20px rgba(0,0,0,0.5),
+        -10px -10px 20px rgba(255,255,255,0.4),
+        0 0 30px rgba(173,216,230,0.6); /* brilho etéreo */
+    
+}
+
+
+
+
+.relogio div {
+    background-color: black;
+    color: greenyellow;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    margin: 1rem;
+    border-radius: 15px;
+}
+
+.relogio .default {
+    font-size: 2rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 0.250rem;
+}
+
+.relogio .tempo {
+    font-size: 0.725rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.relogio .data .semana {
+    font-size: 0.75rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+
+@keyframes moverNuvem {
+    0% {
+        transform: translateX(-200px);
+        /* começa fora da esquerda */
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 200px));
+        /* sai totalmente à direita */
+    }
+}

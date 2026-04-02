@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Relógio Digital</title>
+</head>
+
+<body>
+
+    
+    <header class="header">
+
+        <div class="top-bar">
+            <button type="button" class="tema" id="alteraTema">🌙</button>
+        </div>
+
+        <div class="ceu">
+            <div class="nuvem"></div>
+            <div class="nuvem"></div>
+            <div class="nuvem"></div>
+        </div>
+    </header>
+    <div class="relogio">
+        <div>
+            <span class="default" id="horas">00</span>
+            <span class="tempo">Horas</span>
+        </div>
+        <div>
+            <span class="default" id="minutos">00</span>
+            <span class="tempo">Minutos</span>
+        </div>
+        <div>
+            <span class="default" id="segundos">00</span>
+            <span class="tempo">Segundos</span>
+        </div>
+        <div class="data">
+            <span id="dataHoje"></span>
+            <span id="dia-semana" class="semana"></span>
+        </div>
+    </div>
+</body>
+<script src="assets/engine/main.js"></script>
+
+</html>
